@@ -1,403 +1,496 @@
-# PassportX - Passport Application System UX Redesign
+# 🛂 PassportX — Smart Passport Application Management System
 
-A modern, user-friendly passport application system built with React, Node.js, and MongoDB. This project demonstrates excellent UX design principles with a multi-step form, auto-save feature, and secure authentication.
+<div align="center">
 
-## 🌟 Features
+<h1>PassportX</h1>
 
-- ✅ **User Authentication**: Secure login/signup with JWT tokens
-- ✅ **Multi-Step Form**: 5-step guided application process with progress indicator
-- ✅ **Auto-Save Feature**: Automatically save progress after each step
-- ✅ **Dashboard**: View all applications with status tracking
-- ✅ **Document Upload**: Upload identity and address proofs
-- ✅ **Appointment Booking**: Schedule passport office visits with available slot checking
-- ✅ **PDF Generation**: Download completed application as PDF
-- ✅ **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
-- ✅ **Error Handling**: Comprehensive error handling and user feedback
-- ✅ **Loading States**: Visual feedback during API calls
+### Modern Passport Application Platform with Exceptional User Experience
 
-## 🏗️ Project Structure
+A full-stack MERN application designed to simplify and modernize the passport application process through secure authentication, multi-step workflows, document management, appointment scheduling, and automated PDF generation.
 
-```
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge\&logo=react)
+![NodeJS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=node.js)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge\&logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge\&logo=mongodb)
+![JWT](https://img.shields.io/badge/JWT-Authentication-red?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+
+### 🚀 Making Passport Applications Faster, Simpler & Smarter
+
+</div>
+
+---
+
+# 📖 Overview
+
+PassportX is a modern digital passport application platform that streamlines the traditional passport application process through a user-friendly interface and intelligent workflow management.
+
+The platform enables users to:
+
+* Register and securely authenticate
+* Complete passport applications through a guided multi-step process
+* Upload supporting documents
+* Schedule appointments
+* Track application progress
+* Download generated PDF applications
+* Resume unfinished applications using auto-save functionality
+
+---
+
+# 📸 Application Screenshots
+
+## 🏠 Home Page
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-07 210052" src="https://github.com/user-attachments/assets/dcfeb5a1-4a07-4b37-9782-0862a50d392a" />
+
+
+## 🔐 Login & Authentication
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-07 210052" src="https://github.com/user-attachments/assets/b9f1ae79-0226-4c0c-a3e1-d2840d7bce09" />
+
+
+## 📄 Document Upload
+
+<img width="1859" height="1014" alt="Screenshot 2026-04-07 210156" src="https://github.com/user-attachments/assets/029ff739-e470-46b8-8bf7-a178ff3acd7f" />
+
+
+## 📅 Appointment Booking
+
+<img width="1920" height="1080" alt="appointment" src="https://github.com/user-attachments/assets/ba810d82-d387-4b59-bead-617dbead32e3" />
+
+
+---
+
+# ✨ Features
+
+## 🔐 Authentication & Security
+
+* JWT Authentication
+* Secure Login & Registration
+* Password Encryption using bcrypt
+* Protected Routes
+* Role-Based Authorization
+* Secure API Access
+
+## 📋 Smart Passport Application Workflow
+
+### Step 1 – Personal Information
+
+* Full Name
+* Date of Birth
+* Gender
+* Nationality
+
+### Step 2 – Address Information
+
+* Current Address
+* Permanent Address
+
+### Step 3 – Identity Verification
+
+* Aadhaar Number
+* PAN Number
+* Driving License
+
+### Step 4 – Document Upload
+
+* Identity Proof
+* Address Proof
+* Supporting Documents
+
+### Step 5 – Review & Submit
+
+* Application Verification
+* Final Submission
+
+---
+
+## 💾 Auto Save System
+
+* Automatically saves progress
+* Prevents accidental data loss
+* Resume application anytime
+* Save status indicators
+
+---
+
+## 📅 Appointment Management
+
+* Real-time slot availability
+* Passport office appointment booking
+* Appointment cancellation
+* Appointment tracking
+
+---
+
+## 📄 PDF Generation
+
+* Download completed applications
+* Printable passport records
+* Professional document format
+
+---
+
+## 📊 Dashboard
+
+Users can:
+
+* Create new applications
+* View submitted applications
+* Track status
+* Download PDFs
+* Manage appointments
+
+---
+
+# 🛠️ Technology Stack
+
+## Frontend
+
+| Technology   | Purpose        |
+| ------------ | -------------- |
+| React.js     | User Interface |
+| React Router | Navigation     |
+| Axios        | API Requests   |
+| React Icons  | UI Icons       |
+| CSS3         | Styling        |
+
+---
+
+## Backend
+
+| Technology | Purpose           |
+| ---------- | ----------------- |
+| Node.js    | Runtime           |
+| Express.js | Backend Framework |
+| JWT        | Authentication    |
+| bcryptjs   | Password Security |
+| Multer     | File Upload       |
+| PDFKit     | PDF Generation    |
+
+---
+
+## Database
+
+| Technology | Purpose           |
+| ---------- | ----------------- |
+| MongoDB    | Data Storage      |
+| Mongoose   | Database Modeling |
+
+---
+
+# 📂 Project Structure
+
+```bash
 PassportX/
+│
 ├── backend/
 │   ├── models/
 │   │   ├── User.js
 │   │   ├── Application.js
 │   │   └── Appointment.js
-│   ├── routes/
-│   │   ├── auth.js
-│   │   ├── applications.js
-│   │   └── appointments.js
+│   │
 │   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── applicationController.js
-│   │   └── appointmentController.js
+│   ├── routes/
 │   ├── middleware/
-│   │   ├── auth.js
-│   │   ├── upload.js
-│   │   └── errorHandler.js
 │   ├── utils/
-│   │   ├── helpers.js
-│   │   └── pdfGenerator.js
-│   ├── uploads/ (for document storage)
-│   ├── .env
-│   ├── .gitignore
+│   ├── uploads/
 │   ├── package.json
 │   └── server.js
 │
-└── frontend/
-    ├── public/
-    │   └── index.html
-    ├── src/
-    │   ├── components/
-    │   │   ├── Alert.js
-    │   │   ├── ProgressBar.js
-    │   │   ├── Navbar.js
-    │   │   ├── ProtectedRoute.js
-    │   │   └── ApplicationForm.js
-    │   ├── pages/
-    │   │   ├── Home.js
-    │   │   ├── Login.js
-    │   │   ├── Signup.js
-    │   │   ├── Dashboard.js
-    │   │   └── ApplicationPage.js
-    │   ├── services/
-    │   │   └── api.js
-    │   ├── context/
-    │   │   ├── AuthContext.js
-    │   │   └── useAuth.js
-    │   ├── styles/
-    │   │   └── global.css
-    │   ├── App.js
-    │   ├── index.js
-    │   ├── .env
-    │   ├── .gitignore
-    │   └── package.json
-    └── README.md
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   └── App.js
+│   │
+│   └── package.json
+│
+├── screenshots/
+└── README.md
 ```
-
-## 🛠️ Tech Stack
-
-### Backend
-- **Node.js** - Runtime environment
-- **Express.js** - Web framework
-- **MongoDB** - NoSQL database
-- **Mongoose** - ODM for MongoDB
-- **JWT** - Authentication
-- **bcryptjs** - Password hashing
-- **Multer** - File upload handling
-- **PDFKit** - PDF generation
-- **CORS** - Cross-origin resource sharing
-
-### Frontend
-- **React 18** - UI library
-- **React Router v6** - Navigation
-- **Axios** - HTTP client
-- **React Icons** - Icon components
-- **CSS3** - Styling (custom, no frameworks)
-
-## 📋 Prerequisites
-
-- Node.js (v14 or higher)
-- npm or yarn
-- MongoDB (local or MongoDB Atlas)
-- Git
-
-## 🚀 Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-cd PassportX
-```
-
-### 2. Backend Setup
-
-```bash
-cd backend
-
-# Install dependencies
-npm install
-
-# Create .env file
-# Configure with your MongoDB URI and other settings
-# Default .env is already created
-
-# Start the backend server
-npm start
-# Or for development with auto-reload:
-npm run dev
-```
-
-The backend will run on `http://localhost:5000`
-
-### 3. Frontend Setup
-
-```bash
-cd frontend
-
-# Install dependencies
-npm install
-
-# Make sure .env file is configured
-# REACT_APP_API_URL=http://localhost:5000/api
-
-# Start the frontend development server
-npm start
-```
-
-The frontend will open at `http://localhost:3000`
-
-## 📝 API Documentation
-
-### Authentication Endpoints
-
-```
-POST   /api/auth/signup     - Create new account
-POST   /api/auth/login      - Login to account
-GET    /api/auth/me         - Get current user (Protected)
-```
-
-### Application Endpoints
-
-```
-POST   /api/applications             - Create new application
-GET    /api/applications             - Get all user applications (Protected)
-GET    /api/applications/:id         - Get specific application (Protected)
-PATCH  /api/applications/:id/step    - Update form step (Protected)
-POST   /api/applications/:id/submit  - Submit application (Protected)
-POST   /api/applications/:id/documents - Upload document (Protected)
-POST   /api/applications/:id/generate-pdf - Generate PDF (Protected)
-GET    /api/applications/:id/download/:fileName - Download PDF (Protected)
-```
-
-### Appointment Endpoints
-
-```
-GET    /api/appointments/available-slots  - Get available time slots (Protected)
-POST   /api/appointments/:appId/book      - Book appointment (Protected)
-GET    /api/appointments                  - Get user appointments (Protected)
-PATCH  /api/appointments/:id/cancel       - Cancel appointment (Protected)
-```
-
-## 🔐 Demo Credentials
-
-Use these credentials to test the application:
-
-```
-Email:    hire-me@anshumat.org
-Password: HireMe@2025!
-```
-
-Or create your own account by signing up.
-
-## 🎯 Application Flow
-
-### Step 1: Authentication
-- Users can sign up with email, name, and phone
-- Login with email and password
-- JWT token stored in localStorage
-
-### Step 2: Dashboard
-- View all applications
-- Create new application
-- See application status and last saved time
-
-### Step 3: Multi-Step Form
-- **Step 1 - Personal Details**: Name, DOB, gender, nationality
-- **Step 2 - Address Details**: Current and permanent address
-- **Step 3 - Identity Details**: Aadhar, PAN, driving license
-- **Step 4 - Document Upload**: Upload identity proofs
-- **Step 5 - Review & Submit**: Review and submit application
-
-### Step 4: Status Tracking
-- Applications show status: Draft, Submitted, Approved, Rejected
-- Download PDF of submitted applications
-- View appointment details
-
-## 💾 Auto-Save Feature
-
-- Form data is automatically saved after each step
-- "Last saved at" message displays save time
-- Progress is never lost even if browser is closed
-- Manual save button available on each page
-
-## 📦 Environment Variables
-
-### Backend (.env)
-```
-MONGODB_URI=mongodb://localhost:27017/passport_db
-JWT_SECRET=your_jwt_secret_key_change_this_in_production
-JWT_EXPIRE=7d
-PORT=5000
-NODE_ENV=development
-CORS_ORIGIN=http://localhost:3000
-```
-
-### Frontend (.env)
-```
-REACT_APP_API_URL=http://localhost:5000/api
-```
-
-## 🎨 UI/UX Features
-
-- **Clean, Modern Design**: Professional color scheme and typography
-- **Responsive Layout**: Mobile-first approach
-- **Progress Indicator**: Visual step progress
-- **Error Messages**: Clear, actionable error feedback
-- **Loading States**: Visual feedback during operations
-- **Status Badges**: Color-coded application status
-- **Form Validation**: Real-time input validation
-
-## 🛡️ Security Features
-
-- **JWT Authentication**: Secure token-based auth
-- **Password Hashing**: bcryptjs for password encryption
-- **CORS Enabled**: Secure cross-origin requests
-- **Protected Routes**: Client-side route protection
-- **Authorization Middleware**: Backend route protection
-- **File Upload Validation**: MIME type and size checks
-
-## 🧪 Testing
-
-To test the application:
-
-1. **Signup Test**:
-   - Create a new account with your details
-   - Fill all required fields
-
-2. **Application Form Test**:
-   - Create a new application
-   - Fill multi-step form
-   - Test auto-save after each step
-   - Verify "Last saved" message
-
-3. **Dashboard Test**:
-   - Create multiple applications
-   - Verify status tracking
-   - Test application filtering
-
-4. **PDF Generation**:
-   - Submit an application
-   - Download as PDF
-   - Verify all details are included
-
-## 📱 Responsive Design
-
-The application is fully responsive and tested on:
-- Desktop (1920x1080, 1366x768)
-- Tablet (768x1024)
-- Mobile (375x667, 414x896)
-
-## 🚨 Error Handling
-
-- Network error handling
-- Validation error messages
-- File upload error messages
-- Duplicate email detection
-- Missing field validation
-
-## 📄 File Upload Support
-
-Supported file types:
-- JPEG images
-- PNG images
-- PDF documents
-- Word documents (.doc, .docx)
-
-Maximum file size: 5MB
-
-## 🔄 API Response Format
-
-### Success Response
-```json
-{
-  "message": "Operation successful",
-  "data": { ... },
-  "token": "jwt_token_if_applicable"
-}
-```
-
-### Error Response
-```json
-{
-  "message": "Error description",
-  "error": "Error details (in development mode)"
-}
-```
-
-## 🌐 Deployment
-
-### Backend Deployment (Heroku)
-```bash
-cd backend
-git init
-heroku create your-app-name
-git push heroku main
-```
-
-### Frontend Deployment (Vercel)
-```bash
-cd frontend
-npm run build
-vercel
-```
-
-## 🐛 Troubleshooting
-
-### MongoDB Connection Issues
-- Ensure MongoDB is running locally or MongoDB Atlas is accessible
-- Check MONGODB_URI in .env file
-- Verify network access for MongoDB Atlas
-
-### CORS Errors
-- Ensure CORS_ORIGIN matches your frontend URL
-- Check network tab in browser dev tools
-
-### Token Issues
-- Clear localStorage and login again
-- Check JWT_SECRET is consistent
-- Verify token is being sent in Authorization header
-
-## 📞 Support
-
-For issues or questions:
-1. Check the troubleshooting section
-2. Review error messages in browser console
-3. Check network requests in browser dev tools
-4. Verify all environment variables are set correctly
-
-## 🎓 Learning Outcomes
-
-This project demonstrates:
-- Full-stack MERN development
-- RESTful API design
-- JWT authentication
-- MongoDB schema design
-- React hooks and context API
-- Responsive web design
-- Error handling best practices
-- UX/UI design principles
-
-## 📝 License
-
-This project is open source and available for educational purposes.
-
-## ✨ Future Enhancements
-
-- Email notifications for application status
-- SMS alerts for appointments
-- Payment integration for fees
-- Interview scheduling
-- Advanced document verification
-- Real-time application tracking
-- Admin dashboard for staff
-- Mobile app (React Native)
-
-## 🙏 Acknowledgments
-
-Built with care for excellent user experience in government applications.
 
 ---
 
-**PassportX** - Making Passport Applications Simple and Accessible ✨
+# 🚀 Installation & Setup
+
+## Clone Repository
+
+```bash
+git clone https://github.com/gowthamk2503/PassportX.git
+```
+
+## Backend Setup
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+Backend runs on:
+
+```bash
+http://localhost:5000
+```
+
+---
+
+## Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Frontend runs on:
+
+```bash
+http://localhost:3000
+```
+
+---
+
+# ⚙️ Environment Variables
+
+## Backend (.env)
+
+```env
+MONGODB_URI=mongodb://localhost:27017/passport_db
+
+JWT_SECRET=your_secret_key
+
+JWT_EXPIRE=7d
+
+PORT=5000
+
+NODE_ENV=development
+
+CORS_ORIGIN=http://localhost:3000
+```
+
+---
+
+## Frontend (.env)
+
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+---
+
+# 📡 API Documentation
+
+## Authentication APIs
+
+```http
+POST /api/auth/signup
+POST /api/auth/login
+GET  /api/auth/me
+```
+
+---
+
+## Application APIs
+
+```http
+POST   /api/applications
+
+GET    /api/applications
+
+GET    /api/applications/:id
+
+PATCH  /api/applications/:id/step
+
+POST   /api/applications/:id/submit
+
+POST   /api/applications/:id/documents
+
+POST   /api/applications/:id/generate-pdf
+
+GET    /api/applications/:id/download/:fileName
+```
+
+---
+
+## Appointment APIs
+
+```http
+GET    /api/appointments/available-slots
+
+POST   /api/appointments/:appId/book
+
+GET    /api/appointments
+
+PATCH  /api/appointments/:id/cancel
+```
+
+---
+
+# 🔄 Application Workflow
+
+```text
+User Registration
+        ↓
+Login Authentication
+        ↓
+Create Passport Application
+        ↓
+Fill Multi-Step Form
+        ↓
+Upload Documents
+        ↓
+Auto Save Progress
+        ↓
+Review Information
+        ↓
+Submit Application
+        ↓
+Book Appointment
+        ↓
+Track Application Status
+        ↓
+Download PDF
+```
+
+---
+
+# 📱 Responsive Design
+
+PassportX is optimized for:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile Devices
+
+Screen Sizes Tested:
+
+* 1920 × 1080
+* 1366 × 768
+* 768 × 1024
+* 414 × 896
+* 375 × 667
+
+---
+
+# 🛡️ Security Features
+
+* JWT Authentication
+* Password Hashing
+* Protected APIs
+* Authorization Middleware
+* Secure File Upload Validation
+* CORS Protection
+* Input Validation
+
+---
+
+# 🧪 Testing
+
+### User Authentication
+
+* Signup
+* Login
+* Logout
+
+### Application Creation
+
+* Multi-step form
+* Auto-save testing
+
+### Dashboard Operations
+
+* Create Application
+* Edit Application
+* Track Status
+
+### Appointment Booking
+
+* Slot Availability
+* Appointment Scheduling
+
+### PDF Generation
+
+* Download Application PDF
+
+---
+
+# 🌍 Deployment
+
+## Backend Deployment
+
+* Render
+* Railway
+* Heroku
+
+## Frontend Deployment
+
+* Vercel
+* Netlify
+
+---
+
+# 🚀 Future Enhancements
+
+* Email Notifications
+* SMS Alerts
+* Payment Gateway Integration
+* Aadhaar Verification
+* OCR Document Scanning
+* AI-Based Form Assistance
+* Real-Time Status Tracking
+* Mobile Application
+
+---
+
+# 🎯 Learning Outcomes
+
+This project demonstrates:
+
+* Full Stack MERN Development
+* JWT Authentication
+* MongoDB Database Design
+* REST API Development
+* File Upload Management
+* PDF Generation
+* Responsive UI Design
+* Secure Application Architecture
+
+---
+
+# 👨‍💻 Author
+
+## Gowtham K
+
+🎓 B.Tech Information Technology
+🏫 Sri Eshwar College of Engineering
+
+📧 [gowtham.k2023it@sece.ac.in](mailto:gowtham.k2023it@sece.ac.in)
+
+### Connect With Me
+
+* GitHub
+* LinkedIn
+* Portfolio
+
+---
+
+# 📜 License
+
+This project is licensed under the MIT License.
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project useful, please consider giving it a Star ⭐
+
+### PassportX — Making Passport Applications Simple & Accessible
+
+</div>
